@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="eB4P8w28e0Ublxqg9LAIw8">
+<head data-page-node-id="pB1rrrHGqwC1qP5ze7GfLF">
+  <meta charset="UTF-8" data-page-node-id="KChpNSVhr5UnKo3ePVo9qR" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="FezPvcs0nzBCuJftjzngFz" />
+  <meta name="description" content="中国空间站天宫知识可视化 — 3D 结构图解、构型时间轴、横向纵向对比与部件库" data-page-node-id="QxQFAo25IaM1lE4lCBxP76" />
+  <title>天宫 · 中国空间站知识可视化</title>
+  <link rel="stylesheet" href="./styles.css" data-page-node-id="9YcN2t4WAtdDofHuF83caC" />
+  <script src="./vendor/sdk/index.global.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/controls/OrbitControls.js": "./vendor/three/OrbitControls.js"
+    }
+  }
+  </script>
+</head>
+<body data-page-node-id="uRR6BGhcNceYd11HGq1zr7">
+  <canvas id="starsCanvas" class="bg-stars" aria-hidden="true" data-page-node-id="rFUS7SenmGFXNSQJUchhlF"></canvas>
+  <div class="bg-nebula" aria-hidden="true" data-page-node-id="vW9wdJO77w8NhbzB0LmOBH"></div>
+
+  <!-- 顶部导航 -->
+  <header class="site-header" id="siteHeader" data-page-node-id="F7HqREKvbyoG7RlYu5DaBD">
+    <div class="header-inner" data-page-node-id="LutZkzXrn5XBMhWlYLIJW0">
+      <a class="brand" href="#home" data-nav="home" aria-label="返回首页" data-page-node-id="BKXWrHTJz4t0wbYrVnUNwY">
+        <span class="brand-mark" aria-hidden="true" data-page-node-id="JNTeTlP8FTUpcCItIoMEi4">
+          <svg viewBox="0 0 44 44" width="34" height="34" data-page-node-id="IYfmjQe5DUYtTiNLCR5HAy">
+            <circle cx="22" cy="22" r="20" fill="#0b2f6b" data-page-node-id="DiG9ejSuMmlCQwaA5iwQDk"/>
+            <ellipse cx="22" cy="22" rx="17" ry="7" fill="none" stroke="#7cc0ff" stroke-width="1.6" transform="rotate(-28 22 22)" data-page-node-id="F5jacFEUkw8WcokfVO3R0r"/>
+            <path d="M12 30 L22 10 L32 30 Z" fill="#ffffff" data-page-node-id="H7HtCvi4CVZMF0ZDddiRfd"/>
+            <path d="M22 10 L22 30" stroke="#0b2f6b" stroke-width="1.2" data-page-node-id="rEW3VaOFwvf3GEP6Vlbp3T"/>
+            <circle cx="22" cy="22" r="2.4" fill="#ffb648" data-page-node-id="Mebmcto2xS9vBm6J5NvZyu"/>
+          </svg>
+        </span>
+        <span class="brand-text" data-page-node-id="d85hxFqkTD7kl2K2hH0Xpc"><strong data-page-node-id="3yR2cabnuDENU8mlIJhtbY">天宫</strong><small data-page-node-id="lYKLMq5odeUYkAT7TEV2cC">空间站知识可视化</small></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航" data-page-node-id="YHKzGe3Gwo98AZh1xfIx4T">
+        <a href="#home" data-nav="home" class="active" data-page-node-id="Nqlz5wBrlouQ0VsRmAC2wY">首页</a>
+        <a href="#structure" data-nav="structure" data-page-node-id="m4dAMMDKtH9R3q91swQsqV">图解</a>
+        <a href="#timeline" data-nav="timeline" data-page-node-id="u1gKi2kbyo3j8DtfN6MEC6">时间轴</a>
+        <a href="#compare" data-nav="compare" data-page-node-id="AkCupu785Ek0GcGMaRNuvY">对比</a>
+        <a href="#parts" data-nav="parts" data-page-node-id="CS9JDgmXkrcWXMMhjFeHaG">部件库</a>
+        <a href="#framework" data-nav="framework" data-page-node-id="GxHd4GGHKBi3qsRoEqMacb">项目框架</a>
+        <a href="#sources" data-nav="sources" data-page-node-id="hB5HsMJQMm7fFmSQTx0gjQ">素材依据</a>
+        <a href="#me" data-nav="me" data-page-node-id="WQwcyD7wduMI13X2OAnh0P">我的学习</a>
+      </nav>
+
+      <div class="header-actions" data-page-node-id="2YtuDsK9awSYL0vvvVrSLT">
+        <button class="icon-btn search-toggle" id="searchToggle" aria-label="搜索" title="搜索" data-page-node-id="nNjmyEu4tV9JXYFobmhmxx">
+          <svg viewBox="0 0 24 24" width="19" height="19" data-page-node-id="wQ5DjIsJErtQCBnd3Aivrv"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="Mo4gF5EzgNQccv2d2MBELW"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="RGFiZjUmvV2UryVBVeFRAW"/></svg>
+        </button>
+        <button class="admin-entry" id="adminEntry" data-nav="admin" title="管理后台" hidden data-page-node-id="xGHLB128LGtI9pXmM5XoAB">管理后台</button>
+        <button class="login-btn" id="loginBtn" data-page-node-id="rYzaNIsj25IfyGL7IorrzN">登录 / 注册</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="展开菜单" data-page-node-id="igFXXNC9vUcIIE6bg6JdkG">
+          <svg viewBox="0 0 24 24" width="22" height="22" data-page-node-id="wjaO6SOtgYZvxOEYnzpAr5"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="jaeAywH9gIa5Z8Q0G2rQBH"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar" hidden data-page-node-id="U4H784EIWdAo27qsvB4Xqb">
+      <div class="search-inner" data-page-node-id="wrIObFt32MKos55EYQZouq">
+        <svg viewBox="0 0 24 24" width="18" height="18" data-page-node-id="qdj6gGU6vDeahOzLbvJdiD"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="80pRCVsO3KUJSVZnSrGY53"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="csqhvLYWSucBbdlxqJ3EXr"/></svg>
+        <input type="search" id="globalSearch" placeholder="搜索舱段、部件、知识点…（如：再生生保、问天、对接）" autocomplete="off" data-page-node-id="5jEJFDC9XzStOMTYHDo9Lk" />
+        <button id="searchClose" class="search-close" aria-label="关闭" data-page-node-id="0VumyHnMV2WxXFn15f07BF">✕</button>
+      </div>
+      <div class="search-results" id="searchResults" hidden data-page-node-id="k6ARMqY2KNx6P2kPHB8Oan"></div>
+    </div>
+  </header>
+
+  <main data-page-node-id="nXHWIEicVwUuIJBlsH8dRd">
+    <!-- ============ 首页：3D 主图 + 形象化时间轴 ============ -->
+    <section class="view active" id="view-home" data-page-node-id="Bssb0gWDvPV8C2iIhcXG80">
+      <div class="hero-stage" data-page-node-id="XZi9QnLCFRfY7KbqDsxjRr">
+        <div class="hero-topline" data-page-node-id="NC7y4FKSKHZ1aZAMtpaCsV">
+          <span class="hero-badge" data-page-node-id="5ZeddzJb6C1vNH54NGclGa">CHINA SPACE STATION · 天宫</span>
+          <span class="hero-hint" data-page-node-id="Nr6UQs18UarBysWjbSI2Qc">拖拽旋转 · 滚轮缩放 · 点击舱段查看图解</span>
+        </div>
+        <div class="hero-title" data-page-node-id="jj5A5s015F10NqStiEr22k">
+          <h1 data-page-node-id="ACvsoCllphDztOvCcDdUFl">中国空间站 <em data-page-node-id="bCtQsZHvGbX4ooZWZTL9SK">天宫</em></h1>
+          <p data-page-node-id="72JzTCFRUL8c6sOuMRTLmb">一座运行在近地轨道的国家太空实验室</p>
+        </div>
+        <div class="hero-3d" id="hero3d" role="img" aria-label="中国空间站 T 字构型三维模型" data-page-node-id="Lyo4f362AnYkY1cGCS6qpu"></div>
+        <div class="hero-hotspots" id="heroHotspots" data-page-node-id="EG0LJeoX0hij7b1dCefqpa"></div>
+        <div class="hero-popover" id="heroPopover" hidden data-page-node-id="yBY8knvyXm6vxRbB79lBgA"></div>
+
+        <div class="stage-timeline" id="homeTimeline" data-page-node-id="oEHRf4K39PFTxmCxexMFC2">
+          <div class="stage-timeline-head" data-page-node-id="uxGTiAE5oRRum7rQumUi7D"><span class="eyebrow" data-page-node-id="ebTfLsRjUEMexLQfSC7pGz">EVOLUTION · 构型演进</span><span data-page-node-id="rf05XgRfyMINcWJmJyZhLT">点选节点切换上方 3D 构型</span></div>
+          <div class="stage-timeline-track" id="homeTimelineTrack" data-page-node-id="UcRtMWMCNvKBk7RoOT4zTY"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 结构图解（3D 独立视图） ============ -->
+    <section class="view" id="view-structure" data-page-node-id="PvhW4mEgDR1r9uU4gFsoCC">
+      <div class="page-head" data-page-node-id="tKKB2YLu01BP7UL2BXAeKZ">
+        <span class="eyebrow" data-page-node-id="HFezSaHb3VSfAad0TmRIxN">STRUCTURE</span>
+        <h2 data-page-node-id="5fUC5AhSqZI2QPW7bOheKm">空间站结构图解</h2>
+        <p data-page-node-id="CT1jSGcMobZcWfRCTfIDGc">点击任意舱段或部件，查看它的放大图解、引线标注与说明。</p>
+      </div>
+      <div class="structure-layout" data-page-node-id="k2vMBFTvz54deqkktvGXxy">
+        <div class="diagram-panel" data-page-node-id="MYHh6rFd3JCtAQLvH2hlBO">
+          <div class="diagram-toolbar" data-page-node-id="ET44q7EyS3J99ytDOPl3Bm">
+            <div class="mode-switch" id="diagramMode" data-page-node-id="O23gQCP8U9TJ1t0DGItDmi">
+              <button class="active" data-mode="outline" data-page-node-id="8waIOQort38HSjBzfC9baN">外观构型</button>
+              <button data-mode="cutaway" data-page-node-id="1L6FRCqwfn9uljIdQu6inm">半透视图</button>
+            </div>
+            <div class="zoom-controls" data-page-node-id="cyH3WhpRbVy394wSa3TXDy">
+              <button id="zoomOut" aria-label="缩小" data-page-node-id="cRRffCuEADUn9ACxByRaJE">−</button>
+              <button id="zoomReset" title="复位" data-page-node-id="OBvgTX0h2PaGnSuCfos02p">复位</button>
+              <button id="zoomIn" aria-label="放大" data-page-node-id="yztkIyAZGdWyclAwRN1ZwJ">＋</button>
+            </div>
+          </div>
+          <div class="diagram-stage" id="diagramStage" data-page-node-id="g7V6HOIowhmzHdFt5hZ0zU">
+            <div class="diagram-3d" id="diagram3d" data-page-node-id="ypQr2e8uROYQD3BOKNEPuX"></div>
+            <div class="diagram-hint" data-page-node-id="jDCQJjbfFx3EAPJY4Ma5uP">拖拽旋转 · 滚轮缩放 · 点击舱段查看图解</div>
+          </div>
+        </div>
+        <aside class="detail-panel" id="moduleDetail" data-page-node-id="1qCw71OYlrmpBLdo6uxXAS">
+          <div class="detail-empty" data-page-node-id="5fWwXJEaAooM8bOige4OW3">
+            <div class="detail-empty-icon" data-page-node-id="WbQbxrD56RdHCZmz3q0eWQ">◎</div>
+            <h3 data-page-node-id="V7TmtSW9GTQuWqT3t6N8zT">选择一个舱段</h3>
+            <p data-page-node-id="Pc4qZLOvB97Gz2VsjSNL9Q">在三维模型中点击天和、问天、梦天等舱段，这里会显示图解与说明。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 建造时间轴 ============ -->
+    <section class="view" id="view-timeline" data-page-node-id="HeTH5hwAJ5oZgCTbAF4tKD">
+      <div class="page-head" data-page-node-id="0KBqoGs0LYoHne0zjPoJJA">
+        <span class="eyebrow" data-page-node-id="eElHkEsGr7zSkb7Tk8gOi8">TIMELINE</span>
+        <h2 data-page-node-id="vMR7uABdHK43uPUvrGu8qw">建造时间轴</h2>
+        <p data-page-node-id="GMnquqt8qgHGz9caq09RvL">点选年份节点，查看中国空间站从单舱到三舱三船的构型演进。</p>
+      </div>
+      <div class="timeline-track" id="timelineTrack" data-page-node-id="6R7px8LS7QVyfHA7MaNDQ1"></div>
+      <div class="timeline-content" data-page-node-id="MjlOiFm9k0mCKZuLsvVzRG">
+        <div class="timeline-visual" data-page-node-id="SuzjWDTiTSOKw7HOekNDad">
+          <div class="timeline-3d" id="timeline3d" data-page-node-id="Yd3p3BqFhBFJ3UCAvCDHE4"></div>
+        </div>
+        <div class="timeline-detail" id="stageDetail" data-page-node-id="u6RDIjzDQtUfHebAw82fY0"></div>
+      </div>
+    </section>
+
+    <!-- ============ 对比全景 ============ -->
+    <section class="view" id="view-compare" data-page-node-id="EbU0BNZUFXz6D7B8YsPRjP">
+      <div class="page-head" data-page-node-id="5cSHzHcBz7lSzh2neVtyhm">
+        <span class="eyebrow" data-page-node-id="Hn8JoW8gCvOtOn46weNtcF">COMPARISON</span>
+        <h2 data-page-node-id="0oPiE9J10FC3O4BPh6KnjC">对比全景</h2>
+        <p data-page-node-id="CyqTFOtqsXHjrvVCXgTnsJ">以对照图为主、文字为辅：横向看世界空间站格局，纵向看中国空间站的发展脉络。</p>
+      </div>
+      <div class="compare-tabs" id="compareTabs" data-page-node-id="NY5EiuJRaK4PM9KvpIbUiz">
+        <button class="active" data-axis="horizontal" data-page-node-id="rI2aq3IeVieJpXpl3ni0h2">横向对比 · 世界空间站</button>
+        <button data-axis="vertical" data-page-node-id="n5D5AQ4eH2qzIJ3LT2b3ci">纵向对比 · 天宫发展</button>
+      </div>
+      <div class="compare-grid" id="compareGrid" data-page-node-id="HEqBE6S5vcAFtqlAy2eFzY"></div>
+      <div class="compare-note" data-page-node-id="5oCLBXMjDiDiGj3yGFuwTg">
+        <h3 data-page-node-id="zpyAZwJ1aY9IqyiWxByeYe">一图读懂</h3>
+        <p id="compareInsight" data-page-node-id="tSlapvo1i47WG2nIESVMe1">国际空间站是多国合作的大型桁架式平台，和平号是首座模块化空间站，而中国空间站以紧凑高效的三舱 T 字构型和新一代技术见长。</p>
+      </div>
+    </section>
+
+    <!-- ============ 部件库 ============ -->
+    <section class="view" id="view-parts" data-page-node-id="6jDLzLJgnAoHDKBXjFaA19">
+      <div class="page-head" data-page-node-id="a5tDbNfde1fUWYK7QC3XWi">
+        <span class="eyebrow" data-page-node-id="dGVH7FGecpC0pTaqWf1zwn">COMPONENT LIBRARY</span>
+        <h2 data-page-node-id="vWgasJNnSju6wljEWF4m5t">航天器部件库</h2>
+        <p data-page-node-id="2vj2hThtQv5lu7smV40MZc">像认识汽车配件一样，按名称、作用、位置与原理认识航天器部件。</p>
+      </div>
+      <div class="parts-toolbar" data-page-node-id="JLTNufwg9iG8FcWG13745l">
+        <div class="parts-search" data-page-node-id="TwwWid1wNVnidkfLPQRWTO">
+          <svg viewBox="0 0 24 24" width="17" height="17" data-page-node-id="bYLqPGYowLBEX9xVqEOlZN"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="CZ65R7KVGLH2G7CQB39hhI"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="EdybXGFaVH48W61aCAxNZs"/></svg>
+          <input type="search" id="partsSearch" placeholder="搜索部件名称、功能、关键词…" data-page-node-id="dQKbgUP0voMkKRlPi7cYrY" />
+        </div>
+        <div class="filter-chips" id="partsFilters" data-page-node-id="ZX3eHGscgwAAB7qdRcxGk1"></div>
+      </div>
+      <div class="parts-grid" id="partsGrid" data-page-node-id="OkPcrKcESiRzAo11rFBopj"></div>
+    </section>
+
+    <!-- ============ 项目框架（四部分完整保留） ============ -->
+    <section class="view" id="view-framework" data-page-node-id="VA9H1sUavbM4ul4jrfqVqg">
+      <div class="page-head" data-page-node-id="z77Ur2DmTGHm4wlumrU64V">
+        <span class="eyebrow" data-page-node-id="PpI7pmrpR72qlMjTwyHg5x">PROJECT FRAMEWORK</span>
+        <h2 data-page-node-id="ERpKb69y4SFXdYoAtcbNoZ">项目框架</h2>
+        <p data-page-node-id="OeXtWerebmIaQCDenhIEUk">本作品的需求框架：目标用户、用户功能、保存数据、管理员后台四部分完整保留。</p>
+      </div>
+      <div class="framework-grid" id="frameworkGrid" data-page-node-id="71ok2ehb4FppCjjykNiJq9"></div>
+    </section>
+
+    <!-- ============ 素材依据 ============ -->
+    <section class="view" id="view-sources" data-page-node-id="EGGFpfJCKj26Xtda2Tm58P">
+      <div class="page-head" data-page-node-id="uF5SIeBAl3BNMGK8KR4cqH">
+        <span class="eyebrow" data-page-node-id="ZMirQpXqD9crUBh3nHMrF6">REFERENCES</span>
+        <h2 data-page-node-id="Qtbod36nbRlCgDdCpDAroy">素材依据清单</h2>
+        <p data-page-node-id="8PlS5bnAGH4jaLDGjdWSuO">每张图解均标注参考依据；可核对的公开事实与来源在此列明，细节补全部分标注"示意"。</p>
+      </div>
+      <div class="sources-note" data-page-node-id="2x2xpugUdi86OHGIL79AW8">本网站模型依据国家航天局、中国载人航天工程办公室等公开构型与尺寸资料程序化绘制，属于科普示意图，非工程图纸；资料未公开的结构细节以"示意"标注。</div>
+      <div class="sources-grid" id="sourcesGrid" data-page-node-id="anhHyWfwc9ChOzKJHHDdE1"></div>
+    </section>
+
+    <!-- ============ 我的学习 ============ -->
+    <section class="view" id="view-me" data-page-node-id="DMxgjfjCJuECwYP6lr0i0m">
+      <div class="page-head" data-page-node-id="70mWRB57eqazh7ojOiLTiY">
+        <span class="eyebrow" data-page-node-id="PdIi7xN7K6ytGVJVIszUDj">MY LEARNING</span>
+        <h2 data-page-node-id="01uDf8LN3zUUOEkHTFN6GF">我的学习空间</h2>
+        <p data-page-node-id="XleGMi9s9kM8TFE1UE8Ckl">登录后收藏知识点、记录笔记、标记已学，追踪你的航天知识学习进度。</p>
+      </div>
+      <div id="meGuest" class="guest-panel" data-page-node-id="AmyH6VNTYt9lhrxdCoFtE0">
+        <div class="guest-icon" data-page-node-id="teqxvYbYo7pwVkyFlzcjn9">🔭</div>
+        <h3 data-page-node-id="9FiVWuhMb9OJZvxAxtfw0N">登录后开启个性化学习</h3>
+        <p data-page-node-id="9HvCRFUqjWFdOGWZYJvGK9">收藏舱段与部件、写下学习笔记、标记已掌握的知识点，还可以提交反馈与纠错建议。</p>
+        <button class="btn btn-primary" onclick="document.getElementById('loginBtn').click()" data-page-node-id="ErFwRnWdrjhz13KrBD5HWa">立即登录 / 注册</button>
+      </div>
+      <div id="meContent" hidden data-page-node-id="PX7mkxpbhKaakjILDbTALu">
+        <div class="me-profile card" data-page-node-id="8iQwehkkb9hjqjDl6dTF38">
+          <div class="avatar" id="meAvatar" data-page-node-id="UM7W4G0ypJ3JILARz9PgrP">宇</div>
+          <div class="me-profile-info" data-page-node-id="3f2mnziedxIQjYDXJiSONS">
+            <h3 id="meNickname" data-page-node-id="PpVSWciaHwUHB3CBAoudK5">宇航员</h3>
+            <p id="meUid" data-page-node-id="OmPQZ3kYSttDjHVgCBaB6S"></p>
+          </div>
+          <div class="me-progress" data-page-node-id="dhZCsCvDBqDibBXF5eU6SU">
+            <div class="progress-label" data-page-node-id="nD4NM9Y5QO7tFLlFkMei2s"><span data-page-node-id="adHiNwIbQQPdR8MuB0WX43">学习进度</span><strong id="progressText" data-page-node-id="jqBkCw6e2TFVxzI9lTAvw4">0 / 0</strong></div>
+            <div class="progress-bar" data-page-node-id="qHey1A0UytkBVGgH0GpSlT"><span id="progressBar" data-page-node-id="GN6ojQQ9fmMU4zNFnZGWRd"></span></div>
+          </div>
+        </div>
+        <div class="me-tabs" id="meTabs" data-page-node-id="ZHJwFPNJiF1QweYv8K1r0B">
+          <button class="active" data-tab="favorites" data-page-node-id="kiRQAvyDWXaZ9Yk4GaEOAW">收藏 <span id="cntFavorites" data-page-node-id="EpXKgrNNxSaQqMgwnpFdGy">0</span></button>
+          <button data-tab="notes" data-page-node-id="L8MHtwzG5AEsLf4zXVMRtM">笔记 <span id="cntNotes" data-page-node-id="tGGeAMD3EgGEsrOYv1qh3g">0</span></button>
+          <button data-tab="learned" data-page-node-id="9VUWorwEKyIlDZviLejpyg">已学 <span id="cntLearned" data-page-node-id="dtHWFSsDotfEeXBrAnMP02">0</span></button>
+          <button data-tab="history" data-page-node-id="i6LgzLHLLfzd5o2xj92DpM">浏览历史 <span id="cntHistory" data-page-node-id="jc3peTbruyY6KSOj7TJ02l">0</span></button>
+          <button data-tab="follows" data-page-node-id="IXpNCcwe1icRJMnqLNCHW1">关注 <span id="cntFollows" data-page-node-id="63K8kSs3EE9ssJSO9Rf64V">0</span></button>
+          <button data-tab="feedback" data-page-node-id="zCIJ3LQDQF955o0XV29cnq">我的反馈 <span id="cntFeedback" data-page-node-id="yTPXEAyLYzmAD69VBnaOwE">0</span></button>
+        </div>
+        <div class="me-tab-content" id="meTabContent" data-page-node-id="AZUbmRgDLp9APrGliBoVcW"></div>
+      </div>
+    </section>
+
+    <!-- ============ 管理后台 ============ -->
+    <section class="view" id="view-admin" data-page-node-id="797dB9ZCGMnciy1bVp6B1O">
+      <div class="page-head" data-page-node-id="VE5gkbR3LZeD8yrD6CdoVN">
+        <span class="eyebrow" data-page-node-id="osBMISjcY5LEd0mDxkf1fx">ADMIN CONSOLE</span>
+        <h2 data-page-node-id="fhfaxnUHpuOOJyBfppw4qI">管理后台</h2>
+        <p data-page-node-id="1wBjYBxEqMCyyL1J2jrQCY">维护知识条目、处理用户反馈、查看使用统计。仅管理员可见。</p>
+      </div>
+      <div id="adminGuest" class="guest-panel" data-page-node-id="LTmXdvVNrTwi8fGcpJlTRv">
+        <div class="guest-icon" data-page-node-id="fFhYyDtBrsBmHZ9EogUi89">🔐</div>
+        <h3 data-page-node-id="V3l2JvAPiCkB6FRlVYLmrK">管理员验证</h3>
+        <p data-page-node-id="aPjrtTuXdm2Z8jLMv9iI38">请输入管理员邀请码以进入后台（邀请码由站点维护者提供）。</p>
+        <div class="claim-form" data-page-node-id="MS7jj6qgn1LTMNxPO0jD9J">
+          <input type="text" id="adminCode" placeholder="请输入管理员邀请码" data-page-node-id="yVCZD67BnW0ykUEJs6gepq" />
+          <button class="btn btn-primary" id="claimAdminBtn" data-page-node-id="Vug37zFxMF5ra4BqNDGDpe">验证身份</button>
+        </div>
+        <p class="claim-msg" id="claimMsg" data-page-node-id="3bydkRrVwrziyK8JHgiSRT"></p>
+      </div>
+      <div id="adminContent" hidden data-page-node-id="WSQBHUOIOqJyF1HcXd2GGq">
+        <div class="admin-tabs" id="adminTabs" data-page-node-id="gqkHr8GqFkU2FIw8sC325i">
+          <button class="active" data-tab="content" data-page-node-id="shtr9wdGsOT6AG4xzgiZ3U">内容管理</button>
+          <button data-tab="feedback" data-page-node-id="hHCmGeVxBzHvCH5hwhC8nP">反馈处理</button>
+          <button data-tab="users" data-page-node-id="dXvC923tkCUe8N4hjOD1wo">用户管理</button>
+          <button data-tab="stats" data-page-node-id="GoqUYbmpxTLLbiFYg6d0qH">使用统计</button>
+        </div>
+        <div class="admin-tab-content" id="adminTabContent" data-page-node-id="zB9fKlzub1fdaVlHGZscKu"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-page-node-id="gIv0R0xjHPbqOT0C3DP6fA">
+    <div class="footer-inner" data-page-node-id="f2qcEI4AdldbEoBYjA4O86">
+      <div class="footer-brand" data-page-node-id="T3acUvCRznw6cSmt8Mu1oA"><strong data-page-node-id="qdCgwIllUZm0RqJk3s5xQW">天宫 · 空间站知识可视化</strong><p data-page-node-id="MTlTiTJNd69SD7cOFq5qEW">面向学生与航天爱好者的在线科普作品</p></div>
+      <div class="footer-links" data-page-node-id="2A06Z9tT0MA72u4Dhylwoo">
+        <a href="#structure" data-nav="structure" data-page-node-id="G1grZT4jfxZFwBgWzcw8Em">图解</a>
+        <a href="#timeline" data-nav="timeline" data-page-node-id="lugBfeqCqDDt2x6ckEZW0X">时间轴</a>
+        <a href="#parts" data-nav="parts" data-page-node-id="5xX4bLW1NqWNyDhm6BCFM8">部件库</a>
+        <a href="#sources" data-nav="sources" data-page-node-id="8NQV8UTX6YF53bM0gliaHq">素材依据</a>
+        <button id="footerFeedback" data-page-node-id="xwjs1momeGY5ybFc8H5NiB">提交反馈 / 纠错</button>
+      </div>
+    </div>
+    <div class="footer-bottom" data-page-node-id="HQP2MmdHbupX9ziMwDxFPV">数据来源：国家航天局、中国载人航天工程办公室及公开资料整理 · 仅供学习科普使用</div>
+  </footer>
+
+  <!-- 登录弹窗 -->
+  <div class="modal-overlay" id="loginModal" hidden data-page-node-id="2ZDY4LXCOqgnmcOD0Jhhvt">
+    <div class="modal login-modal" data-page-node-id="ESi6fJHwBOQ1OVp06kW3ml">
+      <button class="modal-close" data-close="loginModal" aria-label="关闭" data-page-node-id="ROZIGV0zN4DxB75vtATeeK">✕</button>
+      <div class="login-head" data-page-node-id="XzkcUP2TWZMZokEiiz2Sdr">
+        <div class="login-logo" data-page-node-id="00vXLiHXhBR0wTq6wtEyMX">🚀</div>
+        <h2 data-page-node-id="YoD0zVsQWlzC32SHUjyeGY">登录 / 注册</h2>
+        <p data-page-node-id="CHBP9gxkO1rSnlG3rzB4q4">手机号验证码登录，无需密码</p>
+      </div>
+      <div class="login-form" data-page-node-id="DmukleJnRTuSOf1ErkNdSq">
+        <label data-page-node-id="zGIUbe5aGuk4S9YtLDD5U6">手机号</label>
+        <div class="phone-row" data-page-node-id="K5Qb26l0ZvYyDvt6w08xRI">
+          <span class="prefix" data-page-node-id="GvTzSCWIouM9aSyyxKLAin">+86</span>
+          <input type="tel" id="phoneInput" placeholder="请输入 11 位手机号" maxlength="11" data-page-node-id="A704dxVN9o4t9Y9GhEVHt1" />
+        </div>
+        <p class="field-error" id="phoneError" data-page-node-id="FgBECsdPEm4akLU7LkBmPv"></p>
+        <label data-page-node-id="ABgkoUBJUYxDAwehbczqzy">验证码</label>
+        <div class="code-row" data-page-node-id="73ZavsMwMtV66HDmwrEKyy">
+          <input type="text" id="codeInput" placeholder="6 位验证码" maxlength="6" data-page-node-id="vFyefuutqJ3ykqmq2UyvsB" />
+          <button type="button" id="sendCodeBtn" data-page-node-id="RBFV0PiUxXo2uRXY48KdyH">获取验证码</button>
+        </div>
+        <p class="field-error" id="loginError" data-page-node-id="EtkHINOmTR30P9tidjwtIV"></p>
+        <button class="btn btn-primary login-submit" id="submitLoginBtn" data-page-node-id="RNGmMs1xGyRdqsi3i7ZbXy">登录 / 注册</button>
+        <p class="login-tip" data-page-node-id="ldbxVFznwep41fk2F22A8X">首次登录即自动注册。验证码由云服务发送。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用详情弹窗 -->
+  <div class="modal-overlay" id="detailModal" hidden data-page-node-id="GGKYNPfr5DR4ZgxMPiloRw">
+    <div class="modal detail-modal" data-page-node-id="nG0yKcMvjY8CQ3xEVJXxYC">
+      <button class="modal-close" data-close="detailModal" aria-label="关闭" data-page-node-id="zQYJHcecoST0685I058tcc">✕</button>
+      <div id="detailModalBody" data-page-node-id="zQfr24InaejneADuhMZLS5"></div>
+    </div>
+  </div>
+
+  <!-- 反馈弹窗 -->
+  <div class="modal-overlay" id="feedbackModal" hidden data-page-node-id="YLuPpeW1MpxI0F9MPmFzwQ">
+    <div class="modal feedback-modal" data-page-node-id="AXdedBq7iUC1u9ETsOs6rN">
+      <button class="modal-close" data-close="feedbackModal" aria-label="关闭" data-page-node-id="AgYZSf2SQcbaMjmucUfkMv">✕</button>
+      <h2 data-page-node-id="amzs9XfnKigasN3GLEqeED">提交反馈 / 纠错</h2>
+      <p class="feedback-sub" data-page-node-id="Sbgiv5DXSVrifeITcbDm0r">发现内容有误或有建议？告诉我们，帮助改进这个科普网站。</p>
+      <div class="feedback-form" data-page-node-id="PyBwtMr6n6OeatC2p31QS2">
+        <label data-page-node-id="FYuDFhGanqfFkEUBpE3ccT">类型</label>
+        <select id="feedbackKind" data-page-node-id="6qbILvSyOTrxbAFwgQCtKw">
+          <option value="feedback" data-page-node-id="ckkapdh5X6pruP8dmelsGk">意见建议</option>
+          <option value="correction" data-page-node-id="yIV9Ak5y4EEVwNLyp1x29r">内容纠错</option>
+          <option value="question" data-page-node-id="GcKyRkpLx1lwEGDKJmoIdz">提问</option>
+        </select>
+        <label data-page-node-id="e7Y7AEqSyXYqr3ZwCHmiPP">内容</label>
+        <textarea id="feedbackContent" rows="5" placeholder="请描述你的反馈或发现的问题…"></textarea>
+        <p class="field-error" id="feedbackError" data-page-node-id="X46UHTCBDvUmyvafFcM27F"></p>
+        <button class="btn btn-primary" id="submitFeedbackBtn" data-page-node-id="vz4f1aY0nZLIu70gwABBjC">提交反馈</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden data-page-node-id="joggTmsNvCI4DtskTa2Yco"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
